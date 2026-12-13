@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+  <attributes>
+    <attribute name="name" value="Clinic Queue - Main Program"/>
+    <attribute name="authors" value=""/>
+    <attribute name="about" value="Flowchart 1 based on the assignment pseudocode"/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+      <declare name="totalRegistered, totalSeen, choice" type="Integer" array="False" size=""/>
+      <declare name="running" type="Boolean" array="False" size=""/>
+      <assign variable="totalRegistered" expression="0"/>
+      <assign variable="totalSeen" expression="0"/>
+      <assign variable="running" expression="true"/>
+      <while expression="running == true">
+        <output expression="&quot;1 Register Patient  2 Call Next Patient  3 View Queue  4 Daily Report  5 Exit&quot;" newline="True"/>
+        <input variable="choice"/>
+        <if expression="choice == 1">
+          <then>
+            <call expression="registerPatient()"/>
+          </then>
+          <else>
+            <if expression="choice == 2">
+              <then>
+                <call expression="callNextPatient()"/>
+              </then>
+              <else>
+                <if expression="choice == 3">
+                  <then>
+                    <call expression="displayQueue()"/>
+                  </then>
+                  <else>
+                    <if expression="choice == 4">
+                      <then>
+                        <call expression="generateDailyReport()"/>
+                      </then>
+                      <else>
+                        <if expression="choice == 5">
+                          <then>
+                            <assign variable="running" expression="false"/>
+                          </then>
+                          <else>
+                            <output expression="&quot;Invalid option. Please choose 1 to 5.&quot;" newline="True"/>
+                          </else>
+                        </if>
+                      </else>
+                    </if>
+                  </else>
+                </if>
+              </else>
+            </if>
+          </else>
+        </if>
+      </while>
+      <output expression="&quot;System closed. Goodbye.&quot;" newline="True"/>
+    </body>
+  </function>
+  <function name="registerPatient" type="None" variable="">
+    <parameters/>
+    <body><output expression="&quot;See 02_Register_Patient.fprg for this module.&quot;" newline="True"/></body>
+  </function>
+  <function name="callNextPatient" type="None" variable="">
+    <parameters/>
+    <body><output expression="&quot;See 03_Call_Next_Patient.fprg for this module.&quot;" newline="True"/></body>
+  </function>
+  <function name="displayQueue" type="None" variable="">
+    <parameters/>
+    <body><output expression="&quot;Display waiting patients in Emergency, Priority, Normal order.&quot;" newline="True"/></body>
+  </function>
+  <function name="generateDailyReport" type="None" variable="">
+    <parameters/>
+    <body><output expression="&quot;Display registered, seen, waiting, and category totals.&quot;" newline="True"/></body>
+  </function>
+</flowgorithm>

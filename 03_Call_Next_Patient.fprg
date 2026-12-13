@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+  <attributes>
+    <attribute name="name" value="Clinic Queue - Call Next Patient"/>
+    <attribute name="authors" value=""/>
+    <attribute name="about" value="Flowchart 3 based on the assignment pseudocode"/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+      <declare name="emergencyCount, priorityCount, normalCount, totalSeen" type="Integer" array="False" size=""/>
+      <declare name="nextTicket, nextName" type="String" array="False" size=""/>
+      <declare name="called" type="Boolean" array="False" size=""/>
+      <assign variable="called" expression="false"/>
+      <output expression="&quot;Enter the current totalSeen count:&quot;" newline="True"/>
+      <input variable="totalSeen"/>
+      <output expression="&quot;Enter the current Emergency, Priority and Normal queue sizes:&quot;" newline="True"/>
+      <input variable="emergencyCount"/>
+      <input variable="priorityCount"/>
+      <input variable="normalCount"/>
+      <if expression="emergencyCount &gt; 0">
+        <then>
+          <assign variable="emergencyCount" expression="emergencyCount - 1"/>
+          <assign variable="called" expression="true"/>
+          <output expression="&quot;Remove the first patient from the Emergency queue.&quot;" newline="True"/>
+        </then>
+        <else>
+          <if expression="priorityCount &gt; 0">
+            <then>
+              <assign variable="priorityCount" expression="priorityCount - 1"/>
+              <assign variable="called" expression="true"/>
+              <output expression="&quot;Remove the first patient from the Priority queue.&quot;" newline="True"/>
+            </then>
+            <else>
+              <if expression="normalCount &gt; 0">
+                <then>
+                  <assign variable="normalCount" expression="normalCount - 1"/>
+                  <assign variable="called" expression="true"/>
+                  <output expression="&quot;Remove the first patient from the Normal queue.&quot;" newline="True"/>
+                </then>
+                <else>
+                  <output expression="&quot;No patients are waiting.&quot;" newline="True"/>
+                </else>
+              </if>
+            </else>
+          </if>
+        </else>
+      </if>
+      <if expression="called == true">
+        <then>
+          <assign variable="totalSeen" expression="totalSeen + 1"/>
+          <output expression="&quot;Enter the called patient's ticket and name:&quot;" newline="True"/>
+          <input variable="nextTicket"/>
+          <input variable="nextName"/>
+          <output expression="&quot;Now calling: &quot; &amp; nextTicket &amp; &quot; - &quot; &amp; nextName" newline="True"/>
+        </then>
+        <else>
+          <output expression="&quot;No patient called.&quot;" newline="True"/>
+        </else>
+      </if>
+    </body>
+  </function>
+</flowgorithm>

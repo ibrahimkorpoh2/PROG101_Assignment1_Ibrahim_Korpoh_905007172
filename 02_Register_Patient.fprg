@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+  <attributes>
+    <attribute name="name" value="Clinic Queue - Register Patient"/>
+    <attribute name="authors" value=""/>
+    <attribute name="about" value="Flowchart 2 based on the assignment pseudocode"/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+      <declare name="waiting, emergencyCount, priorityCount, normalCount, age, totalRegistered, ahead, wait" type="Integer" array="False" size=""/>
+      <declare name="name, level, category, ticket, prefix" type="String" array="False" size=""/>
+      <output expression="&quot;Enter current Emergency, Priority and Normal queue sizes:&quot;" newline="True"/>
+      <input variable="emergencyCount"/>
+      <input variable="priorityCount"/>
+      <input variable="normalCount"/>
+      <assign variable="waiting" expression="emergencyCount + priorityCount + normalCount"/>
+      <if expression="waiting &gt;= 30">
+        <then>
+          <output expression="&quot;Clinic is full for today. Please return tomorrow.&quot;" newline="True"/>
+        </then>
+        <else>
+          <output expression="&quot;Enter patient name:&quot;" newline="True"/>
+          <input variable="name"/>
+          <output expression="&quot;Enter patient age (0 to 120):&quot;" newline="True"/>
+          <input variable="age"/>
+          <while expression="age &lt; 0 || age &gt; 120">
+            <output expression="&quot;Invalid age. Try again.&quot;" newline="True"/>
+            <input variable="age"/>
+          </while>
+          <output expression="&quot;Enter condition level: Normal, Pregnant or Emergency&quot;" newline="True"/>
+          <input variable="level"/>
+          <if expression="level == &quot;Emergency&quot;">
+            <then>
+              <assign variable="category" expression="&quot;Emergency&quot;"/>
+              <assign variable="prefix" expression="&quot;E&quot;"/>
+            </then>
+            <else>
+              <if expression="age &lt; 5 || age &gt;= 60 || level == &quot;Pregnant&quot;">
+                <then>
+                  <assign variable="category" expression="&quot;Priority&quot;"/>
+                  <assign variable="prefix" expression="&quot;P&quot;"/>
+                </then>
+                <else>
+                  <assign variable="category" expression="&quot;Normal&quot;"/>
+                  <assign variable="prefix" expression="&quot;N&quot;"/>
+                </else>
+              </if>
+            </else>
+          </if>
+          <if expression="category == &quot;Emergency&quot;">
+            <then>
+              <assign variable="ahead" expression="emergencyCount"/>
+            </then>
+            <else>
+              <if expression="category == &quot;Priority&quot;">
+                <then>
+                  <assign variable="ahead" expression="emergencyCount + priorityCount"/>
+                </then>
+                <else>
+                  <assign variable="ahead" expression="waiting"/>
+                </else>
+              </if>
+            </else>
+          </if>
+          <assign variable="wait" expression="ahead * 10"/>
+          <output expression="&quot;Enter the current total registered count:&quot;" newline="True"/>
+          <input variable="totalRegistered"/>
+          <assign variable="totalRegistered" expression="totalRegistered + 1"/>
+          <assign variable="ticket" expression="prefix &amp; totalRegistered"/>
+          <output expression="&quot;Add &quot; &amp; name &amp; &quot; to the &quot; &amp; category &amp; &quot; queue.&quot;" newline="True"/>
+          <output expression="&quot;Ticket: &quot; &amp; ticket &amp; &quot; | Estimated wait: &quot; &amp; wait &amp; &quot; minutes&quot;" newline="True"/>
+        </else>
+      </if>
+    </body>
+  </function>
+</flowgorithm>
